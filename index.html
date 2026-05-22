@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>국어 수업 예고편</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Nanum+Gothic:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green-deep: #1a4a2e;
+      --green-mid: #2d7a4f;
+      --green-light: #5cb87a;
+      --green-pale: #a8d8b9;
+      --green-mist: #d4f0e0;
+      --gold: #c8a84b;
+      --cream: #f5f0e8;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%; height: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Nanum Gothic', sans-serif;
+      background: linear-gradient(160deg, var(--green-deep) 0%, #0f3320 25%, var(--green-mid) 55%, #3a9962 80%, var(--green-light) 100%);
+      min-height: 100vh;
+      color: var(--cream);
+      position: relative;
+    }
+
+    /* ── 민들레 캔버스 ── */
+    #dandelion-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── 메인 컨테이너 ── */
+    .container {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    /* ── 장식선 ── */
+    .ornament {
+      width: 2px;
+      height: 60px;
+      background: linear-gradient(to bottom, transparent, var(--green-pale), transparent);
+      margin: 0 auto 32px;
+      animation: fadeSlideDown 1.2s ease forwards;
+      opacity: 0;
+    }
+
+    /* ── 작은 태그 ── */
+    .tag {
+      font-family: 'Nanum Gothic', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      color: var(--green-pale);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: fadeSlideDown 1s ease 0.3s forwards;
+    }
+
+    /* ── 메인 타이틀 ── */
+    .main-title {
+      font-family: 'Nanum Myeongjo', serif;
+      font-size: clamp(2.8rem, 8vw, 6rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, var(--cream) 0%, var(--green-mist) 40%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeSlideDown 1.2s ease 0.6s forwards;
+      text-shadow: none;
+    }
+
+    /* ── 구분선 ── */
+    .divider {
+      width: 80px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      margin: 0 auto 28px;
+      opacity: 0;
+      animation: fadeSlideDown 1s ease 0.9s forwards;
+    }
+
+    /* ── 서브 텍스트 ── */
+    .subtitle {
+      font-family: 'Nanum Gothic', sans-serif;
+      font-size: clamp(0.95rem, 2.5vw, 1.2rem);
+      font-weight: 300;
+      color: var(--green-pale);
+      letter-spacing: 0.08em;
+      line-height: 2;
+      max-width: 460px;
+      opacity: 0;
+      animation: fadeSlideDown 1s ease 1.1s forwards;
+    }
+
+    /* ── 음악 컨트롤 ── */
+    .music-btn {
+      margin-top: 52px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(168, 216, 185, 0.35);
+      color: var(--green-pale);
+      font-family: 'Nanum Gothic', sans-serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      padding: 12px 28px;
+      border-radius: 50px;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: background 0.3s, border-color 0.3s, color 0.3s, transform 0.2s;
+      opacity: 0;
+      animation: fadeSlideDown 1s ease 1.4s forwards;
+    }
+    .music-btn:hover {
+      background: rgba(255,255,255,0.14);
+      border-color: var(--gold);
+      color: var(--cream);
+      transform: scale(1.04);
+    }
+    .music-btn svg { flex-shrink: 0; }
+
+    /* ── 하단 장식 ── */
+    .bottom-ornament {
+      margin-top: 60px;
+      opacity: 0;
+      animation: fadeSlideDown 1s ease 1.6s forwards;
+    }
+    .dots {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+    }
+    .dots span {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--green-pale);
+      opacity: 0.5;
+    }
+    .dots span:nth-child(2) { opacity: 0.8; transform: scale(1.3); }
+
+    /* ── 애니메이션 ── */
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── 글로우 오버레이 ── */
+    .glow-bg {
+      position: fixed;
+      z-index: 1;
+      top: 30%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 60vw;
+      height: 60vw;
+      max-width: 700px; max-height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(92,184,122,0.18) 0%, transparent 70%);
+      pointer-events: none;
+      animation: pulse 6s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 0.6; transform: translate(-50%,-50%) scale(1); }
+      50%      { opacity: 1;   transform: translate(-50%,-50%) scale(1.12); }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="dandelion-canvas"></canvas>
+  <div class="glow-bg"></div>
+
+  <!-- 오디오 -->
+  <audio id="bgm" loop>
+    <source src="bg.mp3" type="audio/mpeg" />
+  </audio>
+
+  <div class="container">
+    <div class="ornament"></div>
+    <p class="tag">Personal Page</p>
+    <h1 class="main-title">국어 수업<br>예고편</h1>
+    <div class="divider"></div>
+    <p class="subtitle">
+      언어가 세상을 담는 방식,<br>
+      그 첫 장면을 함께 펼쳐 봅니다.
+    </p>
+
+    <button class="music-btn" id="musicBtn" onclick="toggleMusic()">
+      <svg id="musicIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+      </svg>
+      <span id="musicLabel">배경음악 재생</span>
+    </button>
+
+    <div class="bottom-ornament">
+      <div class="dots">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ═══════════════════════════════
+       민들레 씨앗 파티클 시스템
+    ═══════════════════════════════ */
+    const canvas = document.getElementById('dandelion-canvas');
+    const ctx = canvas.getContext('2d');
+
+    function resize() {
+      canvas.width  = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    // 씨앗 하나를 표현하는 클래스
+    class Seed {
+      constructor() { this.reset(true); }
+
+      reset(init = false) {
+        this.x  = Math.random() * canvas.width;
+        this.y  = init ? Math.random() * canvas.height : canvas.height + 20;
+        this.vx = (Math.random() - 0.5) * 0.6;
+        this.vy = -(0.3 + Math.random() * 0.7);
+        this.wobble      = Math.random() * Math.PI * 2;
+        this.wobbleSpeed = 0.018 + Math.random() * 0.015;
+        this.size        = 3 + Math.random() * 4;
+        this.opacity     = 0.4 + Math.random() * 0.5;
+        this.stemLen     = this.size * 3.5;
+        this.rayCount    = 8 + Math.floor(Math.random() * 6);
+        this.rayLen      = this.size * 2.2;
+      }
+
+      update() {
+        this.wobble += this.wobbleSpeed;
+        this.x += this.vx + Math.sin(this.wobble) * 0.45;
+        this.y += this.vy;
+        if (this.y < -30) this.reset();
+      }
+
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = this.opacity;
+        ctx.translate(this.x, this.y);
+
+        // 줄기
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(0, this.stemLen);
+        ctx.strokeStyle = 'rgba(212, 240, 224, 0.85)';
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+
+        // 씨앗 구체
+        ctx.beginPath();
+        ctx.arc(0, 0, this.size * 0.28, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(200, 168, 75, 0.9)';
+        ctx.fill();
+
+        // 방사 털
+        for (let i = 0; i < this.rayCount; i++) {
+          const angle = (i / this.rayCount) * Math.PI * 2;
+          const ex = Math.cos(angle) * this.rayLen;
+          const ey = Math.sin(angle) * this.rayLen;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(ex, ey);
+          ctx.strokeStyle = 'rgba(212, 240, 224, 0.6)';
+          ctx.lineWidth = 0.5;
+          ctx.stroke();
+          // 털 끝 작은 점
+          ctx.beginPath();
+          ctx.arc(ex, ey, 0.9, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(212, 240, 224, 0.8)';
+          ctx.fill();
+        }
+
+        ctx.restore();
+      }
+    }
+
+    // 씨앗 풀 생성
+    const SEED_COUNT = 55;
+    const seeds = Array.from({ length: SEED_COUNT }, () => new Seed());
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      seeds.forEach(s => { s.update(); s.draw(); });
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    /* ═══════════════════════════════
+       음악 토글
+    ═══════════════════════════════ */
+    const bgm       = document.getElementById('bgm');
+    const musicIcon = document.getElementById('musicIcon');
+    const musicLabel= document.getElementById('musicLabel');
+    let playing = false;
+
+    function toggleMusic() {
+      if (playing) {
+        bgm.pause();
+        musicIcon.innerHTML = '<polygon points="5 3 19 12 5 21 5 3"></polygon>';
+        musicLabel.textContent = '배경음악 재생';
+        playing = false;
+      } else {
+        bgm.play().catch(() => {});
+        musicIcon.innerHTML = '<rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect>';
+        musicLabel.textContent = '배경음악 일시정지';
+        playing = true;
+      }
+    }
+  </script>
+</body>
+</html>
